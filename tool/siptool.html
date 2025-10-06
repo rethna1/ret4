@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIP Calculator - FinTrust</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #000000;
+    text-align: center;
+    padding: 30px 10px;
+  }
+
+  h1 {
+    color: #ffffff !important;
+    font-size: 30px;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-shadow: 0px 0px 3px rgba(255,255,255,0.4);
+  }
+
+  section {
+    max-width: 480px;
+    margin: 30px auto;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 25px;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+
+  .btn-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  button {
+    flex: 1;
+    margin: 0 5px;
+    background-color: #333333;
+    color: #ffffff;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #000000;
+  }
+
+  .result {
+    margin-top: 25px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    font-weight: 600;
+  }
+
+  .bottom-buttons {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .bottom-buttons a {
+    display: inline-block;
+    background-color: #333333;
+    color: #ffffff;
+    padding: 10px 16px;
+    margin: 6px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .bottom-buttons a:hover {
+    background-color: #000000;
+  }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    margin: 20px auto;
+    max-width: 90%;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 28px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: 0.3s;
+  }
+
+  .whatsapp-float:hover {
+    background-color: #1ebd5a;
+    transform: scale(1.1);
+  }
+
+  .whatsapp-float i {
+    margin-top: 13px;
+  }
+</style>
+
+<!-- FontAwesome for WhatsApp icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <h1>SIP Calculator</h1>
+</header>
+
+<section>
+  <label>Monthly Investment (₹)</label>
+  <input type="number" id="investment" placeholder="Enter amount">
+
+  <label>Expected Annual Return (%)</label>
+  <input type="number" id="rate" placeholder="e.g. 12">
+
+  <label>Investment Duration (Years)</label>
+  <input type="number" id="years" placeholder="e.g. 10">
+
+  <div class="btn-container">
+    <button onclick="calculateSIP()">Calculate</button>
+    <button type="reset" onclick="resetForm()">Reset</button>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <div class="bottom-buttons">
+    <a href="https://inmyclassrooms.blogspot.com/2025/10/fintrust-mutual-fund-tools-body-font_54.html?m=1">⬅️ Back to Main Page</a>
+    <a href="https://wa.me/918590858767" target="_blank">💬 Chat on WhatsApp</a>
+    <a href="mailto:fintrustmf@gmail.com">✉️ Email Us</a>
+  </div>
+</section>
+
+<!-- Disclaimer Section -->
+<div class="disclaimer">
+  Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.<br>
+  The calculations provided here are for illustration purposes only and do not guarantee future returns.
+</div>
+
+<footer>
+  <p><strong>Rethnakaran V P</strong> | AMFI Registered Mutual Fund Distributor</p>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/918590858767" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+function calculateSIP() {
+  let P = parseFloat(document.getElementById('investment').value);
+  let r = parseFloat(document.getElementById('rate').value) / 100 / 12;
+  let n = parseInt(document.getElementById('years').value) * 12;
+
+  if (isNaN(P) || isNaN(r) || isNaN(n)) {
+    document.getElementById('result').innerHTML = "Please enter valid inputs.";
+    return;
+  }
+
+  let maturity = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+  let invested = P * n;
+  let gain = maturity - invested;
+
+  document.getElementById('result').innerHTML =
+    `Invested Amount: ₹${invested.toLocaleString()}<br>` +
+    `Estimated Value: ₹${maturity.toLocaleString()}<br>` +
+    `Total Gain: ₹${gain.toLocaleString()}`;
+}
+
+function resetForm() {
+  document.getElementById('investment').value = '';
+  document.getElementById('rate').value = '';
+  document.getElementById('years').value = '';
+  document.getElementById('result').innerHTML = '';
+}
+</script>
+
+</body>
+</html>

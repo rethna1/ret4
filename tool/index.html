@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinTrust Mutual Fund Tools</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+  }
+
+  header {
+    background-color: #000000;
+    text-align: center;
+    padding: 25px 10px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff !important;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 0px 2px #ffffff;
+  }
+
+  header p {
+    color: #f5f5f5 !important;
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
+  h2 {
+    color: #111;
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-left: 5px solid #000;
+    padding-left: 10px;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  .card {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+
+  .button-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-wrapper {
+    flex: 1 1 calc(50% - 10px);
+    margin-bottom: 12px;
+    transition: 0.3s;
+  }
+
+  .btn {
+    display: block;
+    background-color: #000000;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .btn:hover {
+    background-color: #333333;
+    transform: translateY(-3px);
+  }
+
+  /* Tooltip for new tab */
+  .btn[target="_blank"]:hover::after {
+    content: "Opens in a new tab";
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 10;
+    opacity: 0.95;
+  }
+
+  .btn-description {
+    font-size: 12px;
+    color: #555;
+    margin-top: 4px;
+    text-align: center;
+    transition: color 0.3s ease;
+  }
+
+  .btn-wrapper:hover .btn-description {
+    color: #000;
+    font-weight: 500;
+  }
+
+  footer {
+    background-color: #f4f4f4;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+    color: #333;
+    border-top: 2px solid #e0e0e0;
+  }
+
+  .disclaimer {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* Floating WhatsApp Button */
+  .whatsapp-float {
+    position: fixed;
+    width: 55px;
+    height: 55px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 28px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: 0.3s;
+  }
+
+  .whatsapp-float:hover {
+    background-color: #1ebd5a;
+    transform: scale(1.1);
+  }
+
+  .whatsapp-float i {
+    margin-top: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .btn-wrapper {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+
+<!-- FontAwesome for WhatsApp icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <h1>FinTrust Mutual Fund Investment Tools</h1>
+  <p>Helping You Invest Smartly</p>
+</header>
+
+<section>
+
+  <!-- Investor Tools -->
+  <div class="card">
+    <h2>Investor Tools</h2>
+    <div class="button-container">
+      <div class="btn-wrapper">
+        <a href="https://inmyclassrooms.blogspot.com/2025/10/sip-calculator-fintrust-body-font.html?m=1" class="btn" target="_blank">SIP Calculator</a>
+        <p class="btn-description">Calculate monthly SIP returns</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="stp-calculator.html" class="btn" target="_blank">STP Calculator</a>
+        <p class="btn-description">Estimate transfers from one fund to another</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="swp-calculator.html" class="btn" target="_blank">SWP Calculator</a>
+        <p class="btn-description">Calculate monthly withdrawals from corpus</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="lumpsum-calculator.html" class="btn" target="_blank">Lumpsum Calculator</a>
+        <p class="btn-description">Estimate maturity of one-time investments</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Educational Guides -->
+  <div class="card">
+    <h2>Educational Guides</h2>
+    <div class="button-container">
+      <div class="btn-wrapper">
+        <a href="sip-calculator.html" class="btn" target="_blank">How to Start SIP</a>
+        <p class="btn-description">Step-by-step SIP guidance</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="stp-calculator.html" class="btn" target="_blank">How to Start STP</a>
+        <p class="btn-description">Guide to start systematic transfers</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="swp-calculator.html" class="btn" target="_blank">How to Start SWP</a>
+        <p class="btn-description">Learn to withdraw systematically</p>
+      </div>
+      <div class="btn-wrapper">
+        <a href="lumpsum-calculator.html" class="btn" target="_blank">How to Start Lumpsum</a>
+        <p class="btn-description">Guide for one-time investment</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KYC & Account Setup -->
+  <div class="card">
+    <h2>KYC & Account Setup</h2>
+    <div class="button-container">
+      <a href="#" class="btn">Check KYC / CKYC</a>
+      <a href="#" class="btn">Upload Documents</a>
+    </div>
+  </div>
+
+  <!-- Fund Research & Planning -->
+  <div class="card">
+    <h2>Fund Research & Planning</h2>
+    <div class="button-container">
+      <a href="https://www.valueresearchonline.com" class="btn" target="_blank">Compare Funds</a>
+      <a href="#" class="btn">Goal Planner</a>
+      <a href="#" class="btn">Returns Calculator</a>
+    </div>
+  </div>
+
+  <!-- Online Investment Options -->
+  <div class="card">
+    <h2>Online Investment Options</h2>
+    <div class="button-container">
+      <a href="https://www.smcindiaonline.com/" class="btn" target="_blank">Start SIP Online</a>
+      <a href="https://www.smcindiaonline.com/" class="btn" target="_blank">Start Lumpsum Online</a>
+      <a href="https://www.smcindiaonline.com/" class="btn" target="_blank">Start SWP Online</a>
+    </div>
+  </div>
+
+  <!-- Contact FinTrust -->
+  <div class="card">
+    <h2>Contact FinTrust</h2>
+    <div class="button-container">
+      <a href="https://wa.me/918590858767" class="btn" target="_blank">💬 Chat on WhatsApp</a>
+      <a href="mailto:fintrustmf@gmail.com" class="btn">✉️ Email Us</a>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <p><strong>Rethnakaran V P</strong> | AMFI Registered Mutual Fund Distributor</p>
+  <div class="disclaimer">
+    Mutual fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.<br>
+    The information provided here is for investor awareness purposes only and should not be construed as investment advice.
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/918590858767" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
